@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dammy — Motion & Graphic Designer | Explainer & Product Films</title>
+<meta name="description" content="Oluwadamilola 'Dammy' Olaleye — motion & graphic designer. Short explainer and product films that make complex products clear in 40 seconds.">
+<style>
+:root{--bg:#141519;--panel:#1b1c21;--panel2:#23242b;--line:#2c2e35;--text:#d7d9de;--bright:#f2f3f6;--muted:#8b8f99;--accent:#5fb3a1;--amber:#c9a35c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.6}
+a{color:var(--accent);text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+/* ===== editor chrome ===== */
+.topbar{position:sticky;top:0;z-index:50;background:var(--panel);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:12px;padding:11px 18px;max-width:1180px;margin:0 auto;flex-wrap:wrap}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.proj{font-weight:650;color:var(--bright);font-size:14px}
+.proj span{color:var(--muted);font-weight:400}
+.mode{display:flex;background:var(--panel2);border:1px solid #33353f;border-radius:8px;overflow:hidden;margin-left:auto}
+.mode button{background:none;border:0;color:#9ba0ab;padding:7px 14px;font-size:13px}
+.mode button.on{background:#3a3d47;color:#fff}
+.export{background:var(--accent);color:#0d1512;border:0;border-radius:8px;padding:8px 16px;font-weight:700;font-size:13px}
+.hero{padding:34px 0 8px}
+.hero h1{font-size:clamp(28px,4.6vw,46px);line-height:1.12;color:var(--bright);letter-spacing:-.01em}
+.hero h1 em{color:var(--accent);font-style:normal}
+.hero p{color:var(--muted);max-width:640px;margin-top:12px}
+.hero .who{margin-top:14px;font-size:13px;color:#b9bec8}
+.hero .who b{color:var(--bright)}
+/* ===== editor ===== */
+.editor{margin:24px 0 10px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
+.grid{display:grid;grid-template-columns:210px 1fr 210px}
+.bin{border-right:1px solid var(--line);padding:16px}
+.insp{border-left:1px solid var(--line);padding:16px}
+.bin h4,.insp h4{font-size:10px;letter-spacing:.16em;color:#7d818c;margin-bottom:12px}
+.binitem{padding:9px 10px;border-radius:8px;cursor:pointer;border:1px solid transparent;margin-bottom:5px;width:100%;text-align:left;background:none;color:var(--text)}
+.binitem:hover{background:var(--panel2)}
+.binitem.on{background:#262832;border-color:#3d404c}
+.binitem b{display:block;font-size:13px;color:var(--bright);font-weight:600}
+.binitem span{font-size:11.5px;color:var(--muted)}
+.stage{padding:20px;display:flex;flex-direction:column;align-items:center;gap:14px;background:#101116}
+.screen{width:100%;max-width:640px;aspect-ratio:16/9;border-radius:8px;position:relative;overflow:hidden;background:#000;transition:max-width .35s ease}
+.screen.r916{max-width:300px;aspect-ratio:9/16}
+.screen.r11{max-width:440px;aspect-ratio:1/1}
+.screen video,.screen img.fill{width:100%;height:100%;object-fit:cover;display:block}
+.cap{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;background:rgba(0,0,0,.8);color:#fff;padding:5px 12px;border-radius:5px;font-size:13px;white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.safe{position:absolute;inset:7%;border:1px dashed rgba(255,255,255,.55);border-radius:4px;pointer-events:none;display:none}
+.screen.showsafe .safe{display:block}
+.bigplay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(10,10,13,.25);border:0;width:100%}
+.bigplay span{width:64px;height:64px;border-radius:50%;background:rgba(236,238,242,.94);color:#141519;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;padding-left:4px}
+.transport{display:flex;align-items:center;gap:12px;width:100%;max-width:640px}
+.play{background:#eceef2;color:#141519;border:0;border-radius:50%;width:40px;height:40px;font-weight:800;font-size:12px;flex:none}
+.tc{font-variant-numeric:tabular-nums;color:#9ba0ab;font-size:12.5px;white-space:nowrap}
+input[type=range]{flex:1;accent-color:var(--accent);min-width:60px}
+.clipmeta{width:100%;max-width:640px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.clipmeta b{color:var(--bright)}
+.clipmeta span{color:var(--muted);font-size:13px}
+.insp label{display:block;font-size:10px;letter-spacing:.14em;color:#7d818c;margin:16px 0 7px}
+.seg{display:flex;gap:5px;flex-wrap:wrap}
+.seg button{background:var(--panel2);border:1px solid #33353f;color:#b9bec8;border-radius:7px;padding:6px 10px;font-size:12px}
+.seg button.on{background:var(--accent);border-color:var(--accent);color:#0d1512;font-weight:700}
+.insp .note{font-size:12px;color:var(--muted);line-height:1.55;margin-top:16px}
+.timeline{background:#191a1f;border-top:1px solid var(--line);padding:14px 16px 18px}
+.ruler{display:flex;justify-content:space-between;color:#666b76;font-size:10.5px;margin:0 0 7px 48px;font-variant-numeric:tabular-nums}
+.track{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+.tname{width:39px;font-size:10.5px;color:#7d818c;text-align:right;flex:none}
+.lane{flex:1;position:relative;height:34px;background:#1e1f25;border-radius:6px;cursor:pointer}
+.clip{position:absolute;top:3px;bottom:3px;border-radius:5px;padding:5px 8px;font-size:11px;color:#eef0f3;overflow:hidden;white-space:nowrap;border:1px solid rgba(255,255,255,.14);text-align:left}
+.clip.on{outline:2px solid #eceef2;outline-offset:-1px}
+.wave{position:absolute;inset:5px 7px;display:flex;align-items:center;gap:2px;pointer-events:none}
+.wave i{flex:1;background:#4c7a70;border-radius:1px}
+.head{position:absolute;top:-4px;bottom:-4px;width:2px;background:#e8e9ec;z-index:3;pointer-events:none}
+.head:before{content:'';position:absolute;top:-7px;left:-5px;border:6px solid transparent;border-top:7px solid #e8e9ec}
+.hint{padding:11px 16px;background:#101116;color:#7d818c;font-size:12px;border-top:1px solid var(--panel2)}
+/* ===== sections ===== */
+section{padding:44px 0 8px}
+.kicker{font-size:11px;letter-spacing:.18em;color:var(--accent);font-weight:700}
+h2.sec{font-size:clamp(22px,3.4vw,32px);color:var(--bright);margin:8px 0 14px;line-height:1.2}
+.proof{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+.proof div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.proof b{display:block;font-size:22px;color:var(--bright)}
+.proof span{font-size:12.5px;color:var(--muted)}
+.case{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;align-items:start}
+.case video{width:100%;border-radius:10px;display:block;background:#000}
+.case h3{color:var(--bright);font-size:19px;margin-bottom:8px}
+.case p{color:#b9bec8;font-size:14px;margin-bottom:10px}
+.case p b{color:var(--bright)}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tier{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.tier.hot{border-color:var(--accent)}
+.tier h3{color:var(--bright);font-size:17px}
+.tier .tag{font-size:11px;letter-spacing:.14em;color:var(--accent);font-weight:700}
+.tier p{color:#b9bec8;font-size:13.5px;margin:10px 0}
+.tier ul{list-style:none}
+.tier li{font-size:13.5px;color:#b9bec8;padding:5px 0 5px 18px;position:relative}
+.tier li:before{content:'—';position:absolute;left:0;color:var(--accent)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.step b.num{color:var(--accent);font-size:13px;letter-spacing:.1em}
+.step h3{color:var(--bright);font-size:15.5px;margin:6px 0}
+.step p{color:#b9bec8;font-size:13.5px}
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line);padding:15px 2px}
+.faq summary{cursor:pointer;color:var(--bright);font-weight:600;font-size:15px}
+.faq p{color:#b9bec8;font-size:14px;margin-top:8px;max-width:720px}
+.contact{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.contact h2{font-size:clamp(22px,3.2vw,30px);color:var(--bright);line-height:1.2}
+.contact p{color:#b9bec8;margin-top:10px;font-size:14px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+.field input,.field textarea{width:100%;background:#101116;border:1px solid #33353f;border-radius:8px;color:var(--bright);padding:11px 12px;font-family:inherit;font-size:14px}
+.send{background:var(--accent);color:#0d1512;border:0;border-radius:9px;padding:12px 22px;font-weight:700;font-size:14px;width:100%}
+footer{padding:36px 0 44px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:44px}
+/* ===== normal view ===== */
+.normal-hero{display:none}
+body.normal .editor,body.normal .hero-edit{display:none}
+body.normal .normal-hero{display:block;padding:44px 0 6px}
+.normal-hero h1{font-size:clamp(30px,5vw,48px);color:var(--bright);line-height:1.12}
+.normal-hero h1 em{color:var(--accent);font-style:normal}
+.normal-hero p{color:var(--muted);max-width:620px;margin-top:14px}
+.workgrid{display:none}
+body.normal .workgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.workcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.workcard video,.workcard img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#000}
+.workcard div{padding:14px 16px}
+.workcard b{color:var(--bright);display:block}
+.workcard span{color:var(--muted);font-size:12.5px}
+@media(max-width:860px){
+ .grid{grid-template-columns:1fr}
+ .bin{border-right:0;border-bottom:1px solid var(--line)}
+ .binitems{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+ .binitem{flex:none;width:auto}
+ .insp{border-left:0;border-top:1px solid var(--line)}
+ .proof,.steps{grid-template-columns:repeat(2,1fr)}
+ .tiers,.case,.contact{grid-template-columns:1fr}
+ body.normal .workgrid{grid-template-columns:1fr}
+ .proj span{display:none}
+}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+ <span class="dot" style="background:#c96a5e"></span><span class="dot" style="background:#c9a35c"></span><span class="dot" style="background:#5fb3a1"></span>
+ <div class="proj">Dammy — Portfolio <span>/ sequence: selected_work</span></div>
+ <div class="mode"><button id="mEdit" class="on">Editing view</button><button id="mNormal">Normal view</button></div>
+ <button class="export" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Export → Start a project</button>
+</div></div>
+
+<div class="wrap">
+ <!-- editing-view hero -->
+ <div class="hero hero-edit">
+  <h1>Your product, explained<br>in <em>40 seconds.</em></h1>
+  <p>This is my timeline — go ahead, you're in control. Click a clip, scrub it, reframe it, grade it. When you're ready, hit Export.</p>
+  <p class="who"><b>Oluwadamilola “Dammy” Olaleye</b> · Motion &amp; graphic designer · Ife, Nigeria — working worldwide</p>
+ </div>
+ <!-- normal-view hero -->
+ <div class="normal-hero">
+  <h1>Your product, explained<br>in <em>40 seconds.</em></h1>
+  <p>I'm Dammy — motion &amp; graphic designer. I turn products people don't get yet into short films they can't ignore. Prefer to play editor? Switch to Editing view above.</p>
+  <div class="workgrid" id="workgrid"></div>
+ </div>
+
+ <!-- ===== EDITOR ===== -->
+ <div class="editor" id="editor">
+  <div class="grid">
+   <div class="bin"><h4>MEDIA BIN</h4><div class="binitems" id="bin"></div></div>
+   <div class="stage">
+    <div class="screen" id="screen">
+     <video id="vid" playsinline preload="metadata"></video>
+     <img class="fill" id="still" alt="" style="display:none">
+     <div class="safe"></div>
+     <div class="cap" id="cap"></div>
+     <button class="bigplay" id="bigplay" aria-label="Play"><span>▶</span></button>
+    </div>
+    <div class="transport">
+     <button class="play" id="playBtn" aria-label="Play or pause">▶</button>
+     <span class="tc" id="tc">00:00 / 00:00</span>
+     <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Scrub timeline">
+     <span class="tc" id="ratioTc">16:9</span>
+    </div>
+    <div class="clipmeta"><div><b id="clipName"></b> <span id="clipKind"></span></div><span id="clipLink"></span></div>
+   </div>
+   <div class="insp"><h4>INSPECTOR — YOU'RE IN CONTROL</h4>
+    <label>ASPECT RATIO</label>
+    <div class="seg" id="ratioSeg"><button data-r="16:9" class="on">16:9</button><button data-r="9:16">9:16</button><button data-r="1:1">1:1</button></div>
+    <label>CAPTIONS</label>
+    <div class="seg" id="capSeg"><button data-c="1" class="on">On</button><button data-c="0">Off</button></div>
+    <label>COLOR GRADE</label>
+    <div class="seg" id="gradeSeg"><button data-g="none" class="on">Natural</button><button data-g="warm">Warm</button><button data-g="mono">Mono</button></div>
+    <label>SAFE MARGINS</label>
+    <div class="seg" id="safeSeg"><button data-s="1">Show</button><button data-s="0" class="on">Hide</button></div>
+    <p class="note">Every control here is real — the preview is the actual film. This is exactly how I'd cut yours: hook first, captions burned in, framed for every platform.</p>
+   </div>
+  </div>
+  <div class="timeline">
+   <div class="ruler"><span>00:00</span><span>00:10</span><span>00:20</span><span>00:30</span><span>00:40</span></div>
+   <div class="track"><div class="tname">V2</div><div class="lane" data-lane><div class="clip" style="left:1%;width:97%;background:#33353f">Captions — burned-in, platform-safe</div><div class="head"></div></div></div>
+   <div class="track"><div class="tname">V1</div><div class="lane" id="v1lane"></div></div>
+   <div class="track"><div class="tname">A1</div><div class="lane" data-lane><div class="wave" id="wave"></div><div class="head"></div></div></div>
+  </div>
+  <div class="hint">Click any clip in the bin or timeline · scrub the playhead · reframe, caption and grade it yourself · or opt out to Normal view (top right)</div>
+ </div>
+
+ <div class="proof">
+  <div><b>6 films</b><span>on this timeline — explainers, product films, promos</span></div>
+  <div><b>40 sec</b><span>is all a clear product story needs</span></div>
+  <div><b>3 ratios</b><span>every film framed 16:9, 9:16 and 1:1</span></div>
+  <div><b>2+ yrs</b><span>video &amp; design — HNG Tech, Gentric Tech</span></div>
+ </div>
+
+ <section>
+  <div class="kicker">CASE STUDY</div>
+  <h2 class="sec">Cogni Qube — making invisible tech visible</h2>
+  <div class="case">
+   <video src="assets/cogniqube.mp4" poster="assets/poster-cogniqube.jpg" controls playsinline preload="metadata"></video>
+   <div>
+    <h3>The problem</h3>
+    <p>Cogni Qube's Cric 360 tracks every ball with computer vision — powerful tech, but a coach landing on their page couldn't <i>see</i> the value in the first five seconds.</p>
+    <h3>The approach</h3>
+    <p>A 30-second concept film that opens in the coach's language, not the engineer's — hook first, proof second, brand throughout — presented on a branded page with playable samples, not a bare Drive link.</p>
+    <h3>The result</h3>
+    <p>The founder took a call and asked for a proposal to fix their existing content. <a href="https://dharmy05.github.io/cogniqube-cric360-concept/" target="_blank" rel="noopener">See the concept presentation →</a></p>
+    <p style="color:var(--muted);font-size:12.5px">Labelled honestly: a complimentary concept, built to open the conversation.</p>
+   </div>
+  </div>
+ </section>
+
+ <section>
+  <div class="kicker">SERVICES</div>
+  <h2 class="sec">Pick your export settings</h2>
+  <div class="tiers">
+   <div class="tier"><div class="tag">START HERE</div><h3>Concept Sprint</h3>
+    <p>One short film that proves the idea before you commit to more.</p>
+    <ul><li>1 explainer or product film (30–45s)</li><li>Script + hook written for your buyer</li><li>Captions burned in</li><li>16:9 + 9:16 exports</li></ul></div>
+   <div class="tier hot"><div class="tag">MOST CHOSEN</div><h3>Launch Film</h3>
+    <p>The full launch asset — film plus the cut-downs that carry it everywhere.</p>
+    <ul><li>Hero film (up to 60s)</li><li>2 social cut-downs</li><li>All three ratios, captioned</li><li>Thumbnail / end-card design</li></ul></div>
+   <div class="tier"><div class="tag">ONGOING</div><h3>Content System</h3>
+    <p>A steady stream of short films, so your product never goes quiet.</p>
+    <ul><li>Monthly batch of short films</li><li>Hooks tested against your audience</li><li>Brand-consistent templates</li><li>Priority turnaround</li></ul></div>
+  </div>
+  <p style="color:var(--muted);font-size:13px;margin-top:14px">Pricing depends on scope — tell me what you're launching and I'll quote it straight, no packages forced on you.</p>
+ </section>
+
+ <section>
+  <div class="kicker">PROCESS</div>
+  <h2 class="sec">From raw footage to final export</h2>
+  <div class="steps">
+   <div class="step"><b class="num">01</b><h3>Brief</h3><p>You tell me the product and the one thing buyers don't get. I find the hook.</p></div>
+   <div class="step"><b class="num">02</b><h3>Concept</h3><p>Script and visual direction first — you approve the story before I cut a frame.</p></div>
+   <div class="step"><b class="num">03</b><h3>First cut</h3><p>First cut within days of footage/captions. Feedback in one document, three revision rounds.</p></div>
+   <div class="step"><b class="num">04</b><h3>Export</h3><p>Final files in every ratio you need, captioned and platform-ready. The files are yours.</p></div>
+  </div>
+ </section>
+
+ <section>
+  <div class="kicker">FAQ</div>
+  <h2 class="sec">Before you press export</h2>
+  <div class="faq">
+   <details><summary>What do you need from me to start?</summary><p>Your product, who it's for, and any footage or screen recordings you have. No footage? I can build the film from motion graphics and stock-style scenes, like the concepts on this page.</p></details>
+   <details><summary>How fast is the first cut?</summary><p>Typically within 3 days of receiving your footage and captions. Concepts built from scratch take a little longer — I'll tell you exactly before we start.</p></details>
+   <details><summary>How do revisions work?</summary><p>Three revision rounds, with your feedback gathered in one document so nothing gets lost. You approve the script before editing begins, so revisions stay about polish, not direction.</p></details>
+   <details><summary>How does payment work?</summary><p>50% upfront to book the slot, 50% on final delivery — via Payoneer or Cleva. Final files are fully yours once delivered.</p></details>
+   <details><summary>Can you match our brand?</summary><p>Yes — colours, type and tone are built into the film from the first frame, the same way the Cogni Qube and AfricaSokoni concepts above carry their brands.</p></details>
+  </div>
+ </section>
+
+ <section id="contact">
+  <div class="contact">
+   <div>
+    <div class="kicker">EXPORT</div>
+    <h2>Got a product people don't get yet?</h2>
+    <p>Tell me what it is and who it's for. I'll reply with the angle I'd open with — before you pay for anything.</p>
+    <p style="margin-top:16px">Email: <a href="mailto:dharmy.dev05@gmail.com">dharmy.dev05@gmail.com</a><br>
+    LinkedIn: <a href="https://www.linkedin.com/in/oluwadamilola-olaleye-75038a33a" target="_blank" rel="noopener">Oluwadamilola Olaleye</a><br>
+    GitHub: <a href="https://github.com/dharmy05" target="_blank" rel="noopener">dharmy05</a></p>
+   </div>
+   <form id="leadForm">
+    <div class="field"><label for="fName">Your name</label><input id="fName" required placeholder="e.g. Sarah — founder, Acme"></div>
+    <div class="field"><label for="fProduct">Your product, in one line</label><input id="fProduct" required placeholder="e.g. AI tool that tracks cricket balls for coaches"></div>
+    <div class="field"><label for="fMsg">Anything else? (optional)</label><textarea id="fMsg" rows="3" placeholder="Timeline, links, footage you already have…"></textarea></div>
+    <button class="send" type="submit">Export → Send to Dammy</button>
+    <p style="color:var(--muted);font-size:12px;margin-top:9px">Opens your email app with everything filled in. No spam, no list — it goes straight to me.</p>
+   </form>
+  </div>
+ </section>
+
+ <footer>
+  <span>© 2026 Oluwadamilola “Dammy” Olaleye — Motion &amp; graphic design</span>
+  <span>Concepts and samples are labelled as such. Built like an edit, because that's the job.</span>
+ </footer>
+</div>
+
+<script>
+const CLIPS=[
+ {n:'Cogni Qube — Cric 360',k:'Explainer concept',d:'0:30',w:26,c:'#3d5a80',src:'assets/cogniqube.mp4',poster:'assets/poster-cogniqube.jpg',cap:'…so coaches see what the eye misses.',link:'https://dharmy05.github.io/cogniqube-cric360-concept/',linkT:'Open concept page →'},
+ {n:'AfricaSokoni',k:'Explainer concept',d:'0:40',w:22,c:'#7a5c3e',src:null,img:'assets/africasokoni.webp',cap:'One Cart. Many Makers.',link:'https://dharmy05.github.io/africasokoni-explainer-concept/',linkT:'Open concept page →'},
+ {n:'Foster-Care Platform',k:'Explainer',d:'0:41',w:20,c:'#4c6b5d',src:'assets/foster.mp4',poster:'assets/poster-foster.jpg',cap:'Matched with care, step by step.'},
+ {n:'EdgeChat',k:'Product film',d:'0:14',w:12,c:'#5b4a72',src:'assets/edgechat.mp4',poster:'assets/poster-edgechat.jpg',cap:'Answers in milliseconds.'},
+ {n:'Adaeze Styles',k:'Promo sample',d:'0:30',w:12,c:'#7a4a56',src:'assets/adaeze.mp4',poster:'assets/poster-adaeze.jpg',cap:'New Year sale — sample concept.'},
+ {n:'BakeBoss',k:'Promo',d:'0:09',w:8,c:'#6b6238',src:'assets/bakeboss.mp4',poster:'assets/poster-bakeboss.jpg',cap:'Fresh out of the oven.'}
+];
+let cur=0,captions=true;
+const $=id=>document.getElementById(id);
+const vid=$('vid'),still=$('still'),screen=$('screen'),cap=$('cap'),scrub=$('scrub'),tc=$('tc'),playBtn=$('playBtn'),bigplay=$('bigplay');
+function fmt(s){if(!isFinite(s))s=0;s=Math.max(0,Math.floor(s));return '00:'+String(s).padStart(2,'0')}
+/* bin + timeline + workgrid */
+$('bin').innerHTML=CLIPS.map((x,i)=>`<button class="binitem" data-i="${i}"><b>${x.n}</b><span>${x.k} · ${x.d}</span></button>`).join('');
+let left=0;
+$('v1lane').innerHTML=CLIPS.map((x,i)=>{const el=`<button class="clip" data-i="${i}" style="left:${left}%;width:calc(${x.w}% - 3px);background:${x.c}">${x.n}</button>`;left+=x.w;return el}).join('')+'<div class="head"></div>';
+$('wave').innerHTML=Array.from({length:72},(_,i)=>`<i style="height:${22+Math.abs(Math.sin(i*1.7))*72}%"></i>`).join('');
+$('workgrid').innerHTML=CLIPS.map(x=>`<div class="workcard">${x.src?`<video src="${x.src}" poster="${x.poster}" controls playsinline preload="metadata"></video>`:`<img src="${x.img}" alt="${x.n}">`}<div><b>${x.n}</b><span>${x.k} · ${x.d}${x.link?` · <a href="${x.link}" target="_blank" rel="noopener">concept page</a>`:''}</span></div></div>`).join('');
+function setHeads(pct){document.querySelectorAll('.head').forEach(h=>h.style.left=pct+'%')}
+function select(i,autoplay){
+ cur=i;const x=CLIPS[i];
+ document.querySelectorAll('.binitem').forEach((b,j)=>b.classList.toggle('on',j===i));
+ document.querySelectorAll('#v1lane .clip').forEach((b,j)=>b.classList.toggle('on',j===i));
+ $('clipName').textContent=x.n;$('clipKind').textContent='· '+x.k+' · '+x.d;
+ $('clipLink').innerHTML=x.link?`<a href="${x.link}" target="_blank" rel="noopener">${x.linkT}</a>`:'';
+ cap.textContent=x.cap;cap.style.display=captions?'block':'none';
+ scrub.value=0;setHeads(0);
+ if(x.src){still.style.display='none';vid.style.display='block';vid.src=x.src;vid.poster=x.poster;vid.load();
+   tc.textContent='00:00 / '+x.d.replace('0:','00:');
+   bigplay.style.display='flex';playBtn.textContent='▶';
+   if(autoplay)play();
+ }else{vid.pause();vid.removeAttribute('src');vid.style.display='none';still.src=x.img;still.alt=x.n;still.style.display='block';
+   tc.textContent='animatic · '+x.d;bigplay.style.display='none';playBtn.textContent='▶';}
+}
+function play(){if(!CLIPS[cur].src)return;vid.play();bigplay.style.display='none';playBtn.textContent='❚❚'}
+function pause(){vid.pause();playBtn.textContent='▶';if(CLIPS[cur].src)bigplay.style.display='flex'}
+playBtn.onclick=()=>vid.paused?play():pause();
+bigplay.onclick=play;
+vid.addEventListener('timeupdate',()=>{if(vid.duration){const p=vid.currentTime/vid.duration;scrub.value=p*1000;setHeads(p*100);tc.textContent=fmt(vid.currentTime)+' / '+fmt(vid.duration)}});
+vid.addEventListener('ended',()=>{playBtn.textContent='▶';bigplay.style.display='flex'});
+scrub.addEventListener('input',()=>{if(vid.duration){vid.currentTime=scrub.value/1000*vid.duration;setHeads(scrub.value/10)}});
+document.querySelectorAll('[data-lane],#v1lane').forEach(l=>l.addEventListener('click',e=>{
+ if(e.target.closest('.clip')&&e.target.dataset.i!==undefined)return;
+ const r=l.getBoundingClientRect(),p=(e.clientX-r.left)/r.width;
+ if(vid.duration){vid.currentTime=p*vid.duration;setHeads(p*100);scrub.value=p*1000}
+}));
+document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>select(+b.dataset.i,true));
+/* inspector */
+function seg(id,fn){$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{$(id).querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');fn(b)})}
+seg('ratioSeg',b=>{screen.classList.remove('r916','r11');if(b.dataset.r==='9:16')screen.classList.add('r916');if(b.dataset.r==='1:1')screen.classList.add('r11');$('ratioTc').textContent=b.dataset.r});
+seg('capSeg',b=>{captions=b.dataset.c==='1';cap.style.display=captions?'block':'none'});
+seg('gradeSeg',b=>{const f=b.dataset.g==='warm'?'sepia(.35) saturate(1.1)':b.dataset.g==='mono'?'grayscale(1) contrast(1.05)':'none';vid.style.filter=f;still.style.filter=f});
+seg('safeSeg',b=>screen.classList.toggle('showsafe',b.dataset.s==='1'));
+/* mode */
+$('mEdit').onclick=()=>{document.body.classList.remove('normal');$('mEdit').classList.add('on');$('mNormal').classList.remove('on')};
+$('mNormal').onclick=()=>{pause();document.body.classList.add('normal');$('mNormal').classList.add('on');$('mEdit').classList.remove('on');window.scrollTo({top:0,behavior:'smooth'})};
+/* lead form -> mailto */
+$('leadForm').onsubmit=e=>{e.preventDefault();
+ const name=$('fName').value.trim(),prod=$('fProduct').value.trim(),msg=$('fMsg').value.trim();
+ const subject=encodeURIComponent('New project — '+prod.slice(0,60));
+ const body=encodeURIComponent(`Hi Dammy,\n\nI'm ${name}.\nMy product: ${prod}\n${msg?'\n'+msg+'\n':''}\nSent from your portfolio.`);
+ location.href=`mailto:dharmy.dev05@gmail.com?subject=${subject}&body=${body}`};
+select(0,false);
+</script>
+</body>
+</html>
